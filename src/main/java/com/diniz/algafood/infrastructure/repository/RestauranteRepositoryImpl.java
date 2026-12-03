@@ -1,7 +1,7 @@
 package com.diniz.algafood.infrastructure.repository;
 
-import static com.diniz.algafood.infrastructure.repository.spec.RestauranteSpecs.comFreteGratis;
-import static com.diniz.algafood.infrastructure.repository.spec.RestauranteSpecs.comNomeSemelhante;
+import static com.diniz.algafood.infrastructure.spec.RestauranteSpecs.comFreteGratis;
+import static com.diniz.algafood.infrastructure.spec.RestauranteSpecs.comNomeSemelhante;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;

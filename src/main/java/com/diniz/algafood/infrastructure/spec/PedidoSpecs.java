@@ -1,11 +1,11 @@
-package com.diniz.algafood.infrastructure.repository.spec;
+package com.diniz.algafood.infrastructure.spec;
 
 import java.util.ArrayList;
 
 import org.springframework.data.jpa.domain.Specification;
 
+import com.diniz.algafood.domain.filter.PedidoFilter;
 import com.diniz.algafood.domain.model.Pedido;
-import com.diniz.algafood.domain.repository.filter.PedidoFilter;
 
 import jakarta.persistence.criteria.Predicate;
 

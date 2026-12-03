@@ -1,5 +1,7 @@
 package com.diniz.algafood.api.controller;
 
+import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -20,11 +22,12 @@ import com.diniz.algafood.api.assembler.PedidoResumoModelAssembler;
 import com.diniz.algafood.api.model.PedidoOutput;
 import com.diniz.algafood.api.model.PedidoResumoOutput;
 import com.diniz.algafood.api.model.input.PedidoInput;
+import com.diniz.algafood.core.data.PageableTranslator;
 import com.diniz.algafood.domain.exception.EntidadeNaoEncontradaException;
 import com.diniz.algafood.domain.exception.NegocioException;
+import com.diniz.algafood.domain.filter.PedidoFilter;
 import com.diniz.algafood.domain.model.Pedido;
 import com.diniz.algafood.domain.model.Usuario;
-import com.diniz.algafood.domain.repository.filter.PedidoFilter;
 import com.diniz.algafood.domain.service.CadastroPedidoService;
 import com.diniz.algafood.domain.service.EmissaoPedidoService;
 
@@ -67,6 +70,9 @@ public class PedidoController {
 	
 	@GetMapping
 	public Page<PedidoResumoOutput> pesquisar(PedidoFilter filtro, @PageableDefault(size = 10) Pageable pageable) {
+		
+		pageable = traduzirPageable(pageable);
+		
 		var pedidosPage = cadastroPedido.pesquisar(filtro, pageable);
 		
 		var pedidosResumoOutputPage = pedidoResumoModelAssembler.toCollectionModel(pedidosPage.getContent());
@@ -93,5 +99,22 @@ public class PedidoController {
 		
 		pedido = emissaoPedido.emitir(pedido);		
 		return pedidoModelAssembler.toModel(pedido);
+	}
+	
+	
+	private Pageable traduzirPageable(Pageable apiPageable) {
+		var mapeamento = Map.of(
+				"codigo", "codigo",
+				"subtotal", "subtotal",
+				"taxaFrete", "taxaFrete",
+				"valorTotal", "valorTotal",
+				"dataCriacao", "dataCriacao",
+				"status", "status",
+				"restaurante.nome", "restaurante.nome",
+				"cliente.nome", "cliente.nome",
+				"nomeCliente", "cliente.nome"
+			);
+		
+		return PageableTranslator.translate(apiPageable, mapeamento);
 	}
 }

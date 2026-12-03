@@ -1,4 +1,4 @@
-package com.diniz.algafood.infrastructure.repository.spec;
+package com.diniz.algafood.infrastructure.spec;
 
 import java.math.BigDecimal;
 

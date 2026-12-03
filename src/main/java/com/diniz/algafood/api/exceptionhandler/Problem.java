@@ -1,6 +1,6 @@
 package com.diniz.algafood.api.exceptionhandler;
 
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -22,7 +22,7 @@ public class Problem {
 	private List<Object> objects;
 	
 	@Builder.Default
-	private LocalDateTime timestamp = LocalDateTime.now();
+	private OffsetDateTime timestamp = OffsetDateTime.now();
 	
 	@Getter
 	@Builder

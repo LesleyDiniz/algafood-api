@@ -1,4 +1,4 @@
-package com.diniz.algafood.domain.repository.filter;
+package com.diniz.algafood.domain.filter;
 
 import java.time.OffsetDateTime;
 

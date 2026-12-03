@@ -21,5 +21,6 @@ public class PedidoResumoOutput {
 	private String status;
 	private RestauranteResumoOutput restaurante;
 	private UsuarioOutput cliente;
+	//private String nomeCliente;
 
 }

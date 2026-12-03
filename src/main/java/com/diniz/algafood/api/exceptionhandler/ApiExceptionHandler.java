@@ -1,5 +1,7 @@
 package com.diniz.algafood.api.exceptionhandler;
 
+import java.time.OffsetDateTime;
+
 import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.springframework.beans.TypeMismatchException;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,6 +15,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
+import org.springframework.web.HttpMediaTypeNotAcceptableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -39,6 +42,12 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 	
 	@Autowired
 	private MessageSource messageSource;
+	
+	@Override
+	protected ResponseEntity<Object> handleHttpMediaTypeNotAcceptable(HttpMediaTypeNotAcceptableException ex, HttpHeaders headers,
+			HttpStatusCode statusCode, WebRequest request) {
+		return ResponseEntity.status(statusCode).headers(headers).build();
+	}
 	
 	@ExceptionHandler(Exception.class)
 	protected ResponseEntity<Object> handleUncaught(Exception ex, WebRequest request) {
@@ -254,13 +263,17 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 			HttpHeaders headers, HttpStatusCode statusCode, WebRequest request) {
 		if (body == null) {
 			body = Problem.builder()
+					.timestamp(OffsetDateTime.now())
 					.tittle(ex.getMessage())
 					.status(statusCode.value())
+					.userMessage(MSG_ERRO_GENERICO_USUARIO_FINAL)
 					.build();
 		} else if (body instanceof String) {
 			body = Problem.builder()
+					.timestamp(OffsetDateTime.now())
 					.tittle((String) body)
 					.status(statusCode.value())
+					.userMessage(MSG_ERRO_GENERICO_USUARIO_FINAL)
 					.build();
 		}
 		return super.handleExceptionInternal(ex, body, headers, statusCode, request);

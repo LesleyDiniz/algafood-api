@@ -12,6 +12,10 @@ DELETE FROM restaurante;
 DELETE FROM restaurante_forma_pagamento;
 DELETE FROM usuario;
 DELETE FROM usuario_grupo;
+DELETE FROM restaurante_usuario_responsavel;
+DELETE FROM pedido;
+DELETE FROM item_pedido;
+DELETE FROM foto_produto;
 
 set foreign_key_checks = 1;
 
@@ -23,6 +27,9 @@ ALTER TABLE permissao auto_increment = 1;
 ALTER TABLE produto auto_increment = 1;
 ALTER TABLE restaurante auto_increment = 1;
 ALTER TABLE usuario auto_increment = 1;
+ALTER TABLE restaurante_usuario_responsavel auto_increment = 1;
+ALTER TABLE pedido auto_increment = 1;
+ALTER TABLE item_pedido auto_increment = 1;
 
 insert into cozinha (nome) values ('Tailandesa');
 insert into cozinha (nome) values ('Indiana');
@@ -121,7 +128,7 @@ delete from pedido;
 ALTER TABLE pedido AUTO_INCREMENT = 1;
 
 insert into pedido (codigo, restaurante_id, usuario_cliente_id, forma_pagamento_id, endereco_cidade_id, endereco_cep, endereco_logradouro, endereco_numero, endereco_complemento, endereco_bairro, status, data_criacao, subtotal, taxa_frete, valor_total)
-values ('1bc96214-d747-44b3-8de4-02c978dee27a', 1, 1, 1, 1, '38400-000', 'Rua Floriano Peixoto', '500', 'Apto 801', 'Brasil', 'CRIADO', utc_timestamp, 298.90, 10, 308.90);
+values ('1bc96214-d747-44b3-8de4-02c978dee27a', 1, 1, 1, 1, '38400-000', 'Rua Floriano Peixoto', '500', 'Apto 801', 'Brasil', 'CONFIRMADO', utc_timestamp, 298.90, 10, 308.90);
 
 insert into item_pedido (pedido_id, produto_id, quantidade, preco_unitario, preco_total, observacao)
 values (1, 1, 1, 78.9, 78.9, null);
@@ -131,37 +138,37 @@ values (1, 2, 2, 110, 220, 'Menos picante, por favor');
 
 
 insert into pedido (codigo, restaurante_id, usuario_cliente_id, forma_pagamento_id, endereco_cidade_id, endereco_cep, endereco_logradouro, endereco_numero, endereco_complemento, endereco_bairro, status, data_criacao, subtotal, taxa_frete, valor_total)
-values ('49d0f2ca-9695-404c-8846-6bb324e90d3a', 4, 1, 2, 1, '38400-111', 'Rua Acre', '300', 'Casa 2', 'Centro', 'CRIADO', utc_timestamp, 79, 0, 79);
+values ('49d0f2ca-9695-404c-8846-6bb324e90d3a', 4, 1, 2, 1, '38400-111', 'Rua Acre', '300', 'Casa 2', 'Centro', 'CRIADO', DATE_ADD(utc_timestamp, INTERVAL -1 DAY), 79, 0, 79);
 
 insert into item_pedido (pedido_id, produto_id, quantidade, preco_unitario, preco_total, observacao)
 values (2, 6, 1, 79, 79, 'Ao ponto');
 
 insert into pedido (codigo, restaurante_id, usuario_cliente_id, forma_pagamento_id, endereco_cidade_id, endereco_cep, endereco_logradouro, endereco_numero, endereco_complemento, endereco_bairro, status, data_criacao, subtotal, taxa_frete, valor_total)
-values ('7448cab1-1c5a-4c23-9be2-97d782c95601', 4, 2, 2, 1, '38400-111', 'Rua Acre', '300', 'Casa 2', 'Centro', 'CRIADO', utc_timestamp, 79, 0, 79);
+values ('7448cab1-1c5a-4c23-9be2-97d782c95601', 4, 2, 2, 1, '38400-111', 'Rua Acre', '300', 'Casa 2', 'Centro', 'CONFIRMADO', DATE_ADD(utc_timestamp, INTERVAL -1 DAY), 79, 0, 79);
 
 insert into item_pedido (pedido_id, produto_id, quantidade, preco_unitario, preco_total, observacao)
 values (2, 6, 1, 79, 79, 'Mal passado');
 
 insert into pedido (codigo, restaurante_id, usuario_cliente_id, forma_pagamento_id, endereco_cidade_id, endereco_cep, endereco_logradouro, endereco_numero, endereco_complemento, endereco_bairro, status, data_criacao, subtotal, taxa_frete, valor_total)
-values ('63c068e7-1b96-4ccc-8f7f-b3a6bff6ec9a', 4, 2, 2, 1, '38400-111', 'Rua Acre', '300', 'Casa 2', 'Centro', 'CRIADO', utc_timestamp, 79, 0, 79);
+values ('63c068e7-1b96-4ccc-8f7f-b3a6bff6ec9a', 4, 2, 2, 1, '38400-111', 'Rua Acre', '300', 'Casa 2', 'Centro', 'ENTREGUE', DATE_ADD(utc_timestamp, INTERVAL -2 DAY), 79, 0, 79);
 
 insert into item_pedido (pedido_id, produto_id, quantidade, preco_unitario, preco_total, observacao)
 values (2, 6, 1, 79, 79, 'Bem passado');
 
 insert into pedido (codigo, restaurante_id, usuario_cliente_id, forma_pagamento_id, endereco_cidade_id, endereco_cep, endereco_logradouro, endereco_numero, endereco_complemento, endereco_bairro, status, data_criacao, subtotal, taxa_frete, valor_total)
-values ('25586a82-b310-4c23-8e95-487369f4dab4', 4, 2, 2, 1, '38400-111', 'Rua Acre', '300', 'Casa 2', 'Centro', 'CRIADO', utc_timestamp, 79, 0, 79);
+values ('25586a82-b310-4c23-8e95-487369f4dab4', 4, 2, 2, 1, '38400-111', 'Rua Acre', '300', 'Casa 2', 'Centro', 'ENTREGUE', DATE_ADD(utc_timestamp, INTERVAL -3 DAY), 79, 0, 79);
 
 insert into item_pedido (pedido_id, produto_id, quantidade, preco_unitario, preco_total, observacao)
 values (2, 6, 1, 79, 79, 'Sem sal');
 
 insert into pedido (codigo, restaurante_id, usuario_cliente_id, forma_pagamento_id, endereco_cidade_id, endereco_cep, endereco_logradouro, endereco_numero, endereco_complemento, endereco_bairro, status, data_criacao, subtotal, taxa_frete, valor_total)
-values ('53a6db0d-c784-4b46-9860-fca6236c9e9d', 4, 2, 2, 1, '38400-111', 'Rua Acre', '300', 'Casa 2', 'Centro', 'CRIADO', utc_timestamp, 79, 0, 79);
+values ('53a6db0d-c784-4b46-9860-fca6236c9e9d', 4, 2, 2, 1, '38400-111', 'Rua Acre', '300', 'Casa 2', 'Centro', 'ENTREGUE', DATE_ADD(utc_timestamp, INTERVAL -2 DAY), 79, 0, 79);
 
 insert into item_pedido (pedido_id, produto_id, quantidade, preco_unitario, preco_total, observacao)
 values (2, 6, 1, 79, 79, 'Marinado');
 
 insert into pedido (codigo, restaurante_id, usuario_cliente_id, forma_pagamento_id, endereco_cidade_id, endereco_cep, endereco_logradouro, endereco_numero, endereco_complemento, endereco_bairro, status, data_criacao, subtotal, taxa_frete, valor_total)
-values ('77fd63a1-6a05-4f8b-b7c9-8f7a96253e4d', 4, 2, 2, 1, '38400-111', 'Rua Acre', '300', 'Casa 2', 'Centro', 'CRIADO', utc_timestamp, 79, 0, 79);
+values ('77fd63a1-6a05-4f8b-b7c9-8f7a96253e4d', 4, 2, 2, 1, '38400-111', 'Rua Acre', '300', 'Casa 2', 'Centro', 'CANCELADO', DATE_ADD(utc_timestamp, INTERVAL -5 DAY), 79, 0, 79);
 
 insert into item_pedido (pedido_id, produto_id, quantidade, preco_unitario, preco_total, observacao)
 values (2, 6, 1, 79, 79, 'Com molho especial');

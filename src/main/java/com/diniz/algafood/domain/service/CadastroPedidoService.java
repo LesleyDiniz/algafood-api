@@ -13,10 +13,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.diniz.algafood.domain.exception.EntidadeEmUsoException;
 import com.diniz.algafood.domain.exception.PedidoNaoEncontradoException;
+import com.diniz.algafood.domain.filter.PedidoFilter;
 import com.diniz.algafood.domain.model.Pedido;
 import com.diniz.algafood.domain.repository.PedidoRepository;
-import com.diniz.algafood.domain.repository.filter.PedidoFilter;
-import com.diniz.algafood.infrastructure.repository.spec.PedidoSpecs;
+import com.diniz.algafood.infrastructure.spec.PedidoSpecs;
 
 @Service
 public class CadastroPedidoService {

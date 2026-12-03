@@ -1,4 +1,4 @@
-package com.diniz.algafood.core.ModelMapper;
+package com.diniz.algafood.core.modelmapper;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.context.annotation.Bean;
