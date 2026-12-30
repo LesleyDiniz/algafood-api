@@ -92,7 +92,7 @@ public class PedidoController {
 		
 		try {
 			pedido.setCliente(new Usuario());
-			pedido.getCliente().setId(1L);
+			pedido.getCliente().setId(5L);
 		} catch (EntidadeNaoEncontradaException e) {
 			throw new NegocioException(e.getMessage(), e);
 		}

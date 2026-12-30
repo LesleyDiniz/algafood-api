@@ -55,6 +55,9 @@ public class EmissaoPedidoService {
 		pedido.setTaxaFrete(new BigDecimal(0));
 		pedido.setValorTotal(new BigDecimal(0));
 		
+		pedido.setTaxaFrete(pedido.getRestaurante().getTaxaFrete());
+		pedido.calcularValorTotal();
+		
 		preencheItensPedido(pedido);
 		
 		return pedidoRepository.save(pedido);
